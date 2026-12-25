@@ -1,4 +1,4 @@
-# Paper2Practice（讲练 Codex）
+# Paper2Practice
 
 > 把一篇「讲明白了」的文献，变成一套 45–90 分钟、能跑、能验、能练的实践包。
 
