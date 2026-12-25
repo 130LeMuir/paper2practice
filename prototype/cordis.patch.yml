@@ -1,0 +1,3 @@
+- insert:
+    - id: paper2practice
+      name: '@local/dsh-paper2practice'

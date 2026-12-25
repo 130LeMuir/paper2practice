@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paper2Practice",
+    "description": "Adds a Paper2Practice entry to the sidebar. Open it to study the bundled scaled dot-product attention practice kit (scope card, claim ledger, code and tests, three exercise levels), re-run its 15 real checks, or turn a pasted or uploaded explanatory article into a task brief for your Codex agent. New articles produce a task brief only; they are not automatically turned into a runnable kit. Validation requires the local prototype folder plus Python 3.11+ and numpy."
+  }
+}

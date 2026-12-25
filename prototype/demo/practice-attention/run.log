@@ -1,0 +1,115 @@
+Paper2Practice run.log
+kit: practice-attention
+recorded_at: 2026-12-24T12:58:39+08:00
+runtime: Python 3.12.14 · numpy 2.3.5 · Windows-11-10.0.26300-SP0
+result: reference tests PASS · worked example PASS · starter FAIL (expected) · answers PASS
+
+========================================================================
+[1] Reference tests
+$ python -m unittest discover -s tests -v
+exit code: 0
+test_accepts_lists_and_does_not_mutate (test_attention.TestScaledDotProductAttention.test_accepts_lists_and_does_not_mutate)
+A6：接受 list 输入并返回 float64；不修改输入数组。 ... ok
+test_hand_computed_example (test_attention.TestScaledDotProductAttention.test_hand_computed_example)
+A1：与 §6 的手算例子在 1e-8 内吻合。 ... ok
+test_large_logits_stay_finite (test_attention.TestScaledDotProductAttention.test_large_logits_stay_finite)
+A4：减去行最大值后，大 logits 也不会产生 inf / nan。 ... ok
+test_rejects_bad_shapes (test_attention.TestScaledDotProductAttention.test_rejects_bad_shapes)
+A5：不合法形状与 d_k=0 都应抛出 ValueError。 ... ok
+test_rows_sum_to_one (test_attention.TestScaledDotProductAttention.test_rows_sum_to_one)
+A2：形状正确、权重非负、每一行和为 1。 ... ok
+test_scaling_changes_weights (test_attention.TestScaledDotProductAttention.test_scaling_changes_weights)
+A3：除以 √d_k 后分布更平缓；与公式的直接计算一致。 ... ok
+test_softmax_rows_known_values (test_attention.TestScaledDotProductAttention.test_softmax_rows_known_values)
+softmax_rows 的逐行性质：每行独立、等分与已知值。 ... ok
+test_uniform_when_scores_tie (test_attention.TestScaledDotProductAttention.test_uniform_when_scores_tie)
+A7：全零查询得到均匀权重；输出等于 V 的行均值。 ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.291s
+
+OK
+
+========================================================================
+[2] Worked example (hand-computed numbers from §6)
+$ python examples/worked_example.py
+exit code: 0
+weights =
+[[0.6698 0.3302]
+ [0.3302 0.6698]]
+output =
+[[1.6605 2.6605]
+ [2.3395 3.3395]]
+row sums = [1. 1.]
+hand-computed example: MATCH (4 decimal places)
+
+========================================================================
+[3] Exercise starter — expected to FAIL (answers are blanked out)
+$ python exercises/check.py starter
+exit code: 1
+test_accepts_lists_and_does_not_mutate (test_levels.TestLevel1.test_accepts_lists_and_does_not_mutate) ... ERROR
+test_hand_computed_example (test_levels.TestLevel1.test_hand_computed_example) ... ERROR
+test_large_logits_stay_finite (test_levels.TestLevel1.test_large_logits_stay_finite) ... ERROR
+test_rejects_bad_shapes (test_levels.TestLevel1.test_rejects_bad_shapes) ... ok
+test_rows_sum_to_one (test_levels.TestLevel1.test_rows_sum_to_one) ... ERROR
+test_scaling_changes_weights (test_levels.TestLevel1.test_scaling_changes_weights) ... ERROR
+test_softmax_rows_known_values (test_levels.TestLevel1.test_softmax_rows_known_values) ... ERROR
+test_uniform_when_scores_tie (test_levels.TestLevel1.test_uniform_when_scores_tie) ... ERROR
+test_accepts_lists_and_does_not_mutate (test_levels.TestLevel2.test_accepts_lists_and_does_not_mutate) ... ERROR
+test_hand_computed_example (test_levels.TestLevel2.test_hand_computed_example) ... ERROR
+test_large_logits_stay_finite (test_levels.TestLevel2.test_large_logits_stay_finite) ... ERROR
+test_rejects_bad_shapes (test_levels.TestLevel2.test_rejects_bad_shapes) ... 
+  test_rejects_bad_shapes (test_levels.TestLevel2.test_rejects_bad_shapes) (q=(3,), k=(2, 3), v=(2, 3)) ... ERROR
+  test_rejects_bad_shapes (test_levels.TestLevel2.test_rejects_bad_shapes) (q=(2, 3), k=(2, 4), v=(2, 4)) ... ERROR
+  test_rejects_bad_shapes (test_levels.TestLevel2.test_rejects_bad_shapes) (q=(2, 3), k=(3, 3), v=(2, 3)) ... ERROR
+  test_rejects_bad_shapes (test_levels.TestLevel2.test_rejects_bad_shapes) (q=(2, 0), k=(2, 0), v=(2, 1)) ... ERROR
+  test_rejects_bad_shapes (test_levels.TestLevel2.test_rejects_bad_shapes) (q=(0, 2), k=(2, 2), v=(2, 2)) ... ERROR
+test_rows_sum_to_one (test_levels.TestLevel2.test_rows_sum_to_one) ... ERROR
+test_scaling_changes_weights (test_levels.TestLevel2.test_scaling_changes_weights) ... ERROR
+test_softmax_rows_known_values (test_levels.TestLevel2.test_softmax_rows_known_values) ... ERROR
+test_uniform_when_scores_tie (test_levels.TestLevel2.test_uniform_when_scores_tie) ... ERROR
+test_a_row_must_have_at_least_one_allowed (test_levels.TestLevel3.test_a_row_must_have_at_least_one_allowed) ... ERROR
+test_mask_hand_example (test_levels.TestLevel3.test_mask_hand_example) ... ERROR
+test_mask_shape_must_match (test_levels.TestLevel3.test_mask_shape_must_match) ... ERROR
+test_masked_weights_are_zero_and_rows_normalized (test_levels.TestLevel3.test_masked_weights_are_zero_and_rows_normalized) ... ERROR
+test_rejects_bad_attention_shapes (test_levels.TestLevel3.test_rejects_bad_attention_shapes) ... ERROR
+Ran 21 tests in 0.098s
+FAILED (errors=24)
+[check] mode=starter level=all impl=exercises/starter
+[check] starter 的测试失败是预期现象；请修好 TODO 再运行。
+
+   完整 traceback 很长，此处只列出每个测试的结果与汇总；run.log 不是装饰，是实际运行记录。
+
+========================================================================
+[4] Exercise answers — expected to PASS
+$ python exercises/check.py answers
+exit code: 0
+test_accepts_lists_and_does_not_mutate (test_levels.TestLevel1.test_accepts_lists_and_does_not_mutate) ... ok
+test_hand_computed_example (test_levels.TestLevel1.test_hand_computed_example) ... ok
+test_large_logits_stay_finite (test_levels.TestLevel1.test_large_logits_stay_finite) ... ok
+test_rejects_bad_shapes (test_levels.TestLevel1.test_rejects_bad_shapes) ... ok
+test_rows_sum_to_one (test_levels.TestLevel1.test_rows_sum_to_one) ... ok
+test_scaling_changes_weights (test_levels.TestLevel1.test_scaling_changes_weights) ... ok
+test_softmax_rows_known_values (test_levels.TestLevel1.test_softmax_rows_known_values) ... ok
+test_uniform_when_scores_tie (test_levels.TestLevel1.test_uniform_when_scores_tie) ... ok
+test_accepts_lists_and_does_not_mutate (test_levels.TestLevel2.test_accepts_lists_and_does_not_mutate) ... ok
+test_hand_computed_example (test_levels.TestLevel2.test_hand_computed_example) ... ok
+test_large_logits_stay_finite (test_levels.TestLevel2.test_large_logits_stay_finite) ... ok
+test_rejects_bad_shapes (test_levels.TestLevel2.test_rejects_bad_shapes) ... ok
+test_rows_sum_to_one (test_levels.TestLevel2.test_rows_sum_to_one) ... ok
+test_scaling_changes_weights (test_levels.TestLevel2.test_scaling_changes_weights) ... ok
+test_softmax_rows_known_values (test_levels.TestLevel2.test_softmax_rows_known_values) ... ok
+test_uniform_when_scores_tie (test_levels.TestLevel2.test_uniform_when_scores_tie) ... ok
+test_a_row_must_have_at_least_one_allowed (test_levels.TestLevel3.test_a_row_must_have_at_least_one_allowed) ... ok
+test_mask_hand_example (test_levels.TestLevel3.test_mask_hand_example) ... ok
+test_mask_shape_must_match (test_levels.TestLevel3.test_mask_shape_must_match) ... ok
+test_masked_weights_are_zero_and_rows_normalized (test_levels.TestLevel3.test_masked_weights_are_zero_and_rows_normalized) ... ok
+test_rejects_bad_attention_shapes (test_levels.TestLevel3.test_rejects_bad_attention_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.100s
+
+OK
+[check] mode=answers level=all impl=exercises/answers
+[check] answers：全部通过。
+

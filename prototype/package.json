@@ -1,0 +1,38 @@
+{
+  "name": "@local/dsh-paper2practice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn expository articles into runnable, traceable practice kits inside DSH.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "run.py",
+    "start.ps1",
+    "p2p",
+    "demo",
+    "screenshots",
+    "tests"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}

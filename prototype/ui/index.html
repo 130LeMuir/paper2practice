@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper2Practice — 把讲解文献变成可验证的实践包</title>
+  <meta name="description" content="Paper2Practice 将讲解型文献转化为最小可运行、可追溯、带测试与三级练习的实践包。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1b16'/%3E%3Cpath d='M10 7h8l5 5v13H10z' fill='%23fffdf7'/%3E%3Cpath d='M15 15l5 3-5 3z' fill='%23e2522b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#workbench">跳到工作台</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#workbench" aria-label="Paper2Practice 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#1c1b16"/><path d="M10 7h8l5 5v13H10z" fill="#fffdf7"/><path d="M18 7v5h5" fill="none" stroke="#1c1b16" stroke-width="1.4"/><path d="M14.6 15.2l5.2 3.1-5.2 3.1z" fill="#e2522b"/></svg>
+        </span>
+        <span class="brand-name">Paper2Practice</span>
+        <span class="brand-sub">讲练 Codex</span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="#workbench">工作台</a>
+        <button type="button" class="navlink" data-open-kit>示例实践包</button>
+        <a href="#principles">设计原则</a>
+      </nav>
+      <span class="version-chip"><i></i>原型 v0.1</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ───────────────────────── Hero / workbench ───────────────────────── -->
+    <section class="hero" id="workbench">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark"></span>讲解文献 → 可验证的实践</p>
+        <h1>把「看懂了」<br>变成<br><span class="hl">「跑通了」</span>。</h1>
+        <p class="lede">Paper2Practice 把一篇论文、教程或讲义，拆成一个 <strong>45–90 分钟</strong>就能跑通、验完、练会的实践包：最小实现、可执行测试、出处账本，还有三级练习。</p>
+
+        <ol class="pipeline" aria-label="五步流程">
+          <li><b>01</b><span>范围闸门</span></li>
+          <li><b>02</b><span>主张账本</span></li>
+          <li><b>03</b><span>最小实现</span></li>
+          <li><b>04</b><span>运行验证</span></li>
+          <li><b>05</b><span>三级练习</span></li>
+        </ol>
+
+        <div class="hero-ctas">
+          <button class="link-cta" type="button" data-open-kit>先看一个完整的实践包
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="hero-ctas-note">不注册 · 本地运行 · 零外部服务</span>
+        </div>
+      </div>
+
+      <form class="composer" id="intakeForm" novalidate>
+        <div class="composer-head">
+          <div>
+            <p class="composer-kicker">新实践包</p>
+            <h2>从一篇讲解文献开始</h2>
+          </div>
+          <span class="step-chip">01 / 提交</span>
+        </div>
+
+        <label class="sr-only" for="sourceText">粘贴讲解文献正文</label>
+        <div class="textarea-wrap">
+          <textarea id="sourceText" name="sourceText" spellcheck="false" placeholder="把讲解文献的正文粘在这里……&#10;&#10;例如一篇讲清某个算法或公式的论文、教程、讲义。&#10;不必很长，选一个你想真正做懂的内核。"></textarea>
+          <div class="upload-line">
+            <label class="upload-btn" for="fileInput">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V3M4.8 6.2L8 3l3.2 3.2M3 12.5h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              上传 PDF / MD / TXT
+            </label>
+            <input id="fileInput" type="file" accept=".pdf,.md,.markdown,.txt" hidden>
+            <span class="upload-name" id="fileName">或直接粘贴正文</span>
+          </div>
+        </div>
+
+        <div class="options">
+          <label>技术栈<select id="stack" name="stack">
+            <option>Python 3.12 + numpy</option>
+            <option>Python 3.12（标准库）</option>
+            <option>JavaScript / TypeScript</option>
+            <option>其他（由任务书说明）</option>
+          </select></label>
+          <label>时间盒<select id="minutes" name="minutes">
+            <option value="45">45 分钟</option>
+            <option value="60" selected>60 分钟</option>
+            <option value="90">90 分钟</option>
+          </select></label>
+        </div>
+
+        <label class="focus">想重点理解什么？<span>可选</span>
+          <input id="focus" name="focus" type="text" maxlength="300" placeholder="例如：为什么先除以 √d_k">
+        </label>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span class="btn-label">生成实践包</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="composer-foot">
+          <button type="button" class="text-btn" id="loadDemoBtn">载入内置示例</button>
+          <span class="hint">示例立即打开完整包；其他文献生成 Codex 任务书。</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ───────────────────────── Four disciplines ───────────────────────── -->
+    <section class="facts" aria-label="实践包的四条纪律">
+      <div class="fact">
+        <span class="fact-no">01</span>
+        <div><strong>只做一个内核</strong><p>筛掉旁枝，只留下一个 45–90 分钟能做完的可计算断言。</p></div>
+      </div>
+      <div class="fact">
+        <span class="fact-no">02</span>
+        <div><strong>每条都有下落</strong><p>原文 → 账本 → 代码 / 测试；原文没写的，一律标 <code>ASSUMPTION</code>。</p></div>
+      </div>
+      <div class="fact">
+        <span class="fact-no">03</span>
+        <div><strong>跑过才算数</strong><p>测试、示例、退出码与日志，都是本机实际运行的证据。</p></div>
+      </div>
+      <div class="fact">
+        <span class="fact-no">04</span>
+        <div><strong>答案拆成台阶</strong><p>L1 补全 → L2 从零 → L3 迁移，起点先失败，答案能通过。</p></div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── New article: handoff ───────────────────────── -->
+    <section class="handoff section" id="handoff" hidden>
+      <div class="handoff-card">
+        <div class="handoff-top">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-mark"></span>任务书已生成 · 尚未生成实践包</p>
+            <h2>把这份任务书交给你的 Codex</h2>
+          </div>
+          <span class="task-id" id="handoffId"></span>
+        </div>
+        <p class="handoff-text">原型 v0.1 对内置示例可以立即产出完整实践包。对任意新文献，它先产出「来源 + 约束 + 给 Codex 的指令」；由你的 coding agent 按 <code>SKILL.md</code> 执行后，再用校验器验收。</p>
+        <div class="handoff-grid">
+          <div>
+            <h3>接着做</h3>
+            <ol>
+              <li>复制下面的指令，交给你的 Codex。</li>
+              <li>等它按 <code>SKILL.md</code> 产出实践包。</li>
+              <li>运行校验命令：<code id="handoffNext"></code></li>
+            </ol>
+          </div>
+          <div>
+            <h3>已经写进任务目录</h3>
+            <ul class="handoff-files" id="handoffFiles"></ul>
+          </div>
+        </div>
+        <pre class="prompt-box" id="handoffPrompt"></pre>
+        <div class="handoff-actions">
+          <button type="button" class="btn-primary btn-compact" id="copyPromptBtn">复制给 Codex 的指令</button>
+          <span class="muted" id="handoffMeta"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── Built-in demo kit ───────────────────────── -->
+    <section class="kit section" id="kit" hidden>
+      <div class="kit-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark"></span>实践包 · 内置示例</p>
+          <h2 id="kitTitle">Scaled Dot-Product Attention</h2>
+          <p class="kit-sub" id="kitSub"></p>
+        </div>
+        <div class="kit-badges" id="kitBadges"></div>
+      </div>
+
+      <div class="kit-meta" id="kitMeta"></div>
+
+      <div class="tabs" role="tablist" aria-label="实践包内容">
+        <button type="button" class="tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">概览 <span class="tab-sub">spec</span></button>
+        <button type="button" class="tab" role="tab" id="tab-ledger" data-tab="ledger" aria-controls="panel-ledger" aria-selected="false">主张账本 <span class="tab-count" id="tabLedgerCount"></span></button>
+        <button type="button" class="tab" role="tab" id="tab-code" data-tab="code" aria-controls="panel-code" aria-selected="false">代码与证据</button>
+        <button type="button" class="tab" role="tab" id="tab-exercises" data-tab="exercises" aria-controls="panel-exercises" aria-selected="false">三级练习</button>
+        <button type="button" class="tab" role="tab" id="tab-validation" data-tab="validation" aria-controls="panel-validation" aria-selected="false">校验报告 <span class="tab-status" id="tabValidationStatus"></span></button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="tab-panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview"></div>
+        <div class="tab-panel" role="tabpanel" id="panel-ledger" aria-labelledby="tab-ledger" hidden></div>
+        <div class="tab-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden></div>
+        <div class="tab-panel" role="tabpanel" id="panel-exercises" aria-labelledby="tab-exercises" hidden></div>
+        <div class="tab-panel" role="tabpanel" id="panel-validation" aria-labelledby="tab-validation" hidden></div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── Why / principles ───────────────────────── -->
+    <section class="principles section" id="principles">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-mark"></span>为什么是 Codex，而不是又一个摘要器</p>
+        <h2>摘要停在文字，实践停在<span class="hl thin">「做出来了」</span>。</h2>
+        <p class="section-lede">同一篇文章，两个工具给你留下的东西完全不同。</p>
+      </div>
+
+      <div class="compare" role="table" aria-label="摘要器与 Paper2Practice 的对比">
+        <div class="compare-row compare-head" role="row">
+          <span role="columnheader"></span><span role="columnheader">摘要器</span><span role="columnheader">Paper2Practice</span>
+        </div>
+        <div class="compare-row" role="row"><span role="rowheader">交付物</span><span>一段话、一个提纲</span><span>能运行的目录：代码、测试、练习、日志</span></div>
+        <div class="compare-row" role="row"><span role="rowheader">怎么判对错</span><span>读起来像不像</span><span>测试是否通过 + 主张能否回到原文</span></div>
+        <div class="compare-row" role="row"><span role="rowheader">之后呢</span><span>收藏、读完、结束</span><span>动手做 L1 → L2 → L3，再迁移</span></div>
+        <div class="compare-row" role="row"><span role="rowheader">增值在哪</span><span>措辞</span><span>范围闸门 · 缺口账本 · 验证回路 · 练习设计</span></div>
+      </div>
+
+      <div class="principle-grid">
+        <article class="principle principle-dark">
+          <span class="principle-no">01</span>
+          <h3>没运行，不说通过。</h3>
+          <p>只有本机真实跑过的测试、示例与退出码才算证据。<code>run.log</code> 不是装饰，是踩过的地面。</p>
+        </article>
+        <article class="principle">
+          <span class="principle-no">02</span>
+          <h3>没出处，标假设。</h3>
+          <p>论文没写的初始化、超参、数值细节，不能伪装成作者原意。账本里写清 <code>EXPLICIT</code>、<code>ASSUMPTION</code>、<code>OPEN</code>。</p>
+        </article>
+        <article class="principle principle-accent">
+          <span class="principle-no">03</span>
+          <h3>只做一个最小内核。</h3>
+          <p>一个更新规则、一个数据结构操作、一个协议行为。不是整篇论文的复刻，更不是大而全的框架。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#1c1b16"/><path d="M10 7h8l5 5v13H10z" fill="#fffdf7"/><path d="M14.6 15.2l5.2 3.1-5.2 3.1z" fill="#e2522b"/></svg>
+        </span>
+        <span>Paper2Practice · 讲练 Codex</span>
+      </div>
+      <p class="footer-note">原型 v0.1 · 本地优先 · Python 标准库 + numpy · 无外部服务</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

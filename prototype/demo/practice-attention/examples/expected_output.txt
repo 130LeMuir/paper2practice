@@ -1,0 +1,8 @@
+weights =
+[[0.6698 0.3302]
+ [0.3302 0.6698]]
+output =
+[[1.6605 2.6605]
+ [2.3395 3.3395]]
+row sums = [1. 1.]
+hand-computed example: MATCH (4 decimal places)
